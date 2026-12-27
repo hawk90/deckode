@@ -1,0 +1,11 @@
+{
+  "name": "deckode",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:spec": "node tools/check-spec.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}
