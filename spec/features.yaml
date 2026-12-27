@@ -1,0 +1,143 @@
+# Single source of truth for features and their status. Rules: spec/README.md
+schema: 1
+updated: '2026-12-27'
+areas: { highlight: HL, engine: ENG, layout: LAY, preset: PRE, theme: THM, cli: CLI, extra: EXT }
+items:
+  - id: HL-001
+    title: Language definition by one defineLanguage file
+    area: highlight
+    milestone: v0.1
+    status: todo
+    acceptance:
+      - A new language needs one file with name, aliases, extends and words
+      - CUDA qualifiers, builtins and API calls get their own token kinds
+      - The same words inside strings and comments are not recolored
+      - Token kinds become CSS classes; no color is written by the engine
+    evidence: []
+    decisions: [D-005]
+    notes: >-
+      Probe with Shiki 4.8.2 (2026-12-27): no bundled CUDA grammar. With cpp, __global__ and threadIdx are separate
+      tokens, distinct from strings and comments. "void f(" after __global__ was scoped as a function call.
+  - id: ENG-001
+    title: Keyboard navigation
+    area: engine
+    milestone: v0.1
+    status: todo
+    acceptance: [Arrow keys move between steps and slides]
+    evidence: []
+  - id: ENG-002
+    title: Fixed canvas scaled to the window
+    area: engine
+    milestone: v0.1
+    status: todo
+    acceptance: [The 1920x1080 canvas scales to any window without changing line breaks]
+    evidence: []
+    decisions: [D-003]
+  - id: ENG-003
+    title: Step-by-step reveal
+    area: engine
+    milestone: v0.1
+    status: todo
+    acceptance: [Marked content appears one step at a time, Print output shows every step revealed]
+    evidence: []
+  - id: ENG-004
+    title: URL sync
+    area: engine
+    milestone: v0.1
+    status: todo
+    acceptance: [Reloading or opening a copied URL restores the same slide]
+    evidence: []
+  - id: ENG-005
+    title: Print CSS
+    area: engine
+    milestone: v0.1
+    status: todo
+    acceptance: [Printing from the browser gives one slide per page]
+    evidence: []
+  - id: LAY-001
+    title: Layout schema validation
+    area: layout
+    milestone: v0.1
+    status: todo
+    acceptance:
+      - Every layout declares its fields in a schema
+      - An unknown layout, or a missing or unknown field, is an error with file and line
+    evidence: []
+    decisions: [D-004]
+  - id: LAY-002
+    title: Built-in layouts cover, section, default, compare, code, image
+    area: layout
+    milestone: v0.1
+    status: todo
+    acceptance: [Each layout has a schema and an example slide that passes check in every preset]
+    evidence: []
+  - id: THM-001
+    title: Theme from one CSS file
+    area: theme
+    milestone: v0.1
+    status: todo
+    acceptance:
+      - A theme needs one CSS file and no engine change
+      - Swapping the theme needs no Markdown change
+      - A theme overrides engine and preset CSS without !important
+    evidence: []
+    decisions: [D-001, D-002]
+  - id: THM-002
+    title: Documented theme contract
+    area: theme
+    milestone: v0.1
+    status: todo
+    acceptance: [Every DOM class and CSS variable a theme may use is documented, A test fails when the contract changes]
+    evidence: []
+    decisions: [D-002]
+  - id: PRE-001
+    title: Preset lecture
+    area: preset
+    milestone: v0.1
+    status: todo
+    acceptance: [All built-in layouts pass check]
+    evidence: []
+  - id: PRE-002
+    title: Preset minimal
+    area: preset
+    milestone: v0.1
+    status: todo
+    acceptance: [All built-in layouts pass check]
+    evidence: []
+  - id: CLI-001
+    title: deckode dev
+    area: cli
+    milestone: v0.1
+    status: todo
+    acceptance: [Saving Markdown or CSS updates the open slide]
+    evidence: []
+  - id: CLI-002
+    title: deckode build
+    area: cli
+    milestone: v0.1
+    status: todo
+    acceptance: [Output is one HTML file that works offline]
+    evidence: []
+  - id: CLI-003
+    title: deckode check
+    area: cli
+    milestone: v0.1
+    status: todo
+    acceptance:
+      - Reports layout schema errors without a browser
+      - Reports overflow measured on rendered slides, not estimated from text length
+      - JSON output gives rule, slide, source file and line for each problem
+      - Exits non-zero when there is an error
+    evidence: []
+    decisions: [D-001, D-006]
+  - id: CLI-004
+    title: deckode theme dev
+    area: cli
+    milestone: v0.1
+    status: todo
+    acceptance: [Shows every layout on one screen and updates when the theme CSS is saved]
+    evidence: []
+  - { id: EXT-001, title: Presenter view, area: extra, milestone: later, status: todo, acceptance: [], evidence: [] }
+  - { id: EXT-002, title: Charts, area: extra, milestone: later, status: todo, acceptance: [], evidence: [] }
+  - { id: EXT-003, title: Editor, area: extra, milestone: later, status: todo, acceptance: [], evidence: [] }
+  - { id: EXT-004, title: Plugins, area: extra, milestone: later, status: todo, acceptance: [], evidence: [] }

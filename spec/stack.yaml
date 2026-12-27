@@ -1,0 +1,13 @@
+# Tech stack. Rules: spec/README.md
+schema: 1
+items:
+  - { name: typescript, role: Implementation language, scope: build, status: candidate }
+  - { name: vite, role: Dev server and bundling, scope: build, status: candidate }
+  - { name: remark, role: Markdown parsing, scope: build, status: candidate }
+  - { name: remark-directive, role: Layout and slot syntax in Markdown, scope: build, status: candidate }
+  - { name: remark-frontmatter, role: YAML header in slides.md, scope: build, status: candidate, notes: See D-008 }
+  - { name: zod, role: Layout schemas, scope: build, status: candidate }
+  - { name: shiki, role: Code tokens and scopes, scope: build, status: candidate, notes: See D-005 }
+  - { name: katex, role: Math, scope: build, status: candidate }
+  - { name: playwright, role: Rendered overflow check, scope: check, status: candidate, notes: Optional install. See D-006 }
+  - { name: yaml, role: Parser for tools/check-spec.mjs, scope: check, status: adopted }

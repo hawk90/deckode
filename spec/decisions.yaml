@@ -1,0 +1,57 @@
+# Hard-to-reverse decisions. Rules: spec/README.md
+schema: 1
+items:
+  - id: D-001
+    title: Success criterion
+    status: proposed
+    decision: The same Markdown passes check in every built-in layout after only the theme CSS is swapped.
+    reason: The earlier criterion, a new theme from one CSS file, is already met by Marp (docs/competitors.md).
+    reconsider_if: A competitor ships schema layouts, measured checks and CSS-only themes together.
+  - id: D-002
+    title: CSS layer order engine, preset, theme, user
+    status: proposed
+    decision: All shipped CSS is in @layer, in that order. The engine sets canvas size and slide visibility, never looks.
+    reason: A later layer wins regardless of selector specificity, so themes need no !important.
+    reconsider_if: A supported browser or export target lacks cascade layers.
+  - id: D-003
+    title: Fixed 1920x1080 canvas
+    status: proposed
+    decision: Slides are laid out at 1920x1080 and scaled to fit.
+    reason: Line breaks and overflow are the same on every screen, so a check result holds everywhere.
+    reconsider_if: Users need 4:3 or portrait slides.
+  - id: D-004
+    title: Markdown with schema-checked layouts
+    status: proposed
+    decision: Authors write Markdown and pick a layout. No JSX, Vue or HTML is needed for the built-in layouts.
+    reason: LLM output can be validated, and content stays independent of the theme.
+    reconsider_if: Common slides cannot be expressed without custom markup.
+  - id: D-005
+    title: Shiki for tokens only
+    status: proposed
+    decision: Shiki supplies tokens and scopes. defineLanguage reclassifies words, and theme CSS sets colors.
+    reason: Colors stay in the theme, and a dialect such as CUDA needs no new grammar.
+    reconsider_if: Word reclassification cannot fix wrong scopes from the base grammar.
+  - id: D-006
+    title: Browser needed only for rendered checks
+    status: proposed
+    decision: Playwright is an optional install, used by check to measure overflow. dev and build do not need it.
+    reason: Keeps the default install small.
+    reconsider_if: build needs a browser, for example for PDF export.
+  - id: D-007
+    title: Browser runtime without a framework
+    status: proposed
+    decision: The code shipped inside a deck is plain TypeScript, with no React or Vue.
+    reason: Small single-file output, and a DOM the theme contract can describe.
+    reconsider_if: Presenter view or an editor makes hand-written state hard to maintain.
+  - id: D-008
+    title: Deck syntax from Markdown directives
+    status: proposed
+    decision: One YAML header, --- between slides, a leaf directive for the layout and container directives for slots.
+    reason: One YAML block keeps --- unambiguous, and layout fields map directly to schema fields.
+    reconsider_if: The parser traps in docs/design/authoring.md cannot be detected reliably.
+  - id: D-009
+    title: TypeScript and plain CSS
+    status: proposed
+    decision: All engine code is TypeScript, ESM only. Themes and presets are plain CSS with no preprocessor.
+    reason: One language covers CLI, schemas and browser runtime, and a theme works without a build step.
+    reconsider_if: Parsing or rendering is too slow for live preview.
