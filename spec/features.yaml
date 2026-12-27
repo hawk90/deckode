@@ -1,4 +1,4 @@
-# Single source of truth for features and their status. Rules: spec/README.md
+# Feature and status drafts; milestones and acceptance are tentative until validated. Rules: spec/README.md
 schema: 1
 updated: '2026-12-27'
 areas: { highlight: HL, engine: ENG, layout: LAY, preset: PRE, theme: THM, cli: CLI, extra: EXT }
@@ -60,8 +60,8 @@ items:
     milestone: v0.1
     status: todo
     acceptance:
-      - Every layout declares its fields in a schema
-      - An unknown layout, or a missing or unknown field, is an error with file and line
+      - Structured layouts declare their fields in a schema
+      - An unknown structured layout, or a missing or unknown field, is reported with source location when available
     evidence: []
     decisions: [D-004]
   - id: LAY-002
@@ -72,14 +72,14 @@ items:
     acceptance: [Each layout has a schema and an example slide that passes check in every preset]
     evidence: []
   - id: THM-001
-    title: Theme from one CSS file
+    title: Easy theme creation and switching
     area: theme
     milestone: v0.1
     status: todo
     acceptance:
-      - A theme needs one CSS file and no engine change
-      - Swapping the theme needs no Markdown change
-      - A theme overrides engine and preset CSS without !important
+      - A theme can provide shared design and reusable slide masters without engine changes
+      - Define and test the compatibility boundary for switching themes
+      - Document how theme-specific and custom content behaves when switching themes
     evidence: []
     decisions: [D-001, D-002]
   - id: THM-002
@@ -87,7 +87,7 @@ items:
     area: theme
     milestone: v0.1
     status: todo
-    acceptance: [Every DOM class and CSS variable a theme may use is documented, A test fails when the contract changes]
+    acceptance: [Every DOM class and CSS variable a theme may use is documented, Contract compatibility is tested]
     evidence: []
     decisions: [D-002]
   - id: PRE-001
@@ -137,6 +137,22 @@ items:
     status: todo
     acceptance: [Shows every layout on one screen and updates when the theme CSS is saved]
     evidence: []
+  - id: EXT-005
+    title: Custom web content and interactive slides
+    area: extra
+    milestone: later
+    status: todo
+    acceptance: []
+    evidence: []
+    notes: Authoring, packaging, checks and compatibility are open design questions; later does not imply exclusion from an initial prototype.
+  - id: EXT-006
+    title: Theme quality and performance diagnostics
+    area: extra
+    milestone: later
+    status: todo
+    acceptance: []
+    evidence: []
+    notes: Investigate actionable diagnostics and limitations before choosing guarantees or release scope.
   - { id: EXT-001, title: Presenter view, area: extra, milestone: later, status: todo, acceptance: [], evidence: [] }
   - { id: EXT-002, title: Charts, area: extra, milestone: later, status: todo, acceptance: [], evidence: [] }
   - { id: EXT-003, title: Editor, area: extra, milestone: later, status: todo, acceptance: [], evidence: [] }

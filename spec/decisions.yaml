@@ -2,11 +2,11 @@
 schema: 1
 items:
   - id: D-001
-    title: Success criterion
+    title: Theme compatibility boundary
     status: proposed
-    decision: The same Markdown passes check in every built-in layout after only the theme CSS is swapped.
-    reason: The earlier criterion, a new theme from one CSS file, is already met by Marp (docs/competitors.md).
-    reconsider_if: A competitor ships schema layouts, measured checks and CSS-only themes together.
+    decision: Explore a small shared set of masters with portable content, alongside theme-specific masters and custom content. Define diagnostics and fallback for unsupported masters.
+    reason: Theme switching should be useful without limiting theme or authoring freedom.
+    reconsider_if: Prototypes show the shared contract or fallback is too restrictive or unreliable.
   - id: D-002
     title: CSS layer order engine, preset, theme, user
     status: proposed
@@ -22,9 +22,9 @@ items:
   - id: D-004
     title: Markdown with schema-checked layouts
     status: proposed
-    decision: Authors write Markdown and pick a layout. No JSX, Vue or HTML is needed for the built-in layouts.
-    reason: LLM output can be validated, and content stays independent of the theme.
-    reconsider_if: Common slides cannot be expressed without custom markup.
+    decision: Explore Markdown and schema-checked layouts for common slides, with custom HTML, CSS and interactive content as extensions.
+    reason: Structured content can be validated without making it the only authoring mode.
+    reconsider_if: Prototypes show schemas or extension points constrain common slides.
   - id: D-005
     title: Shiki for tokens only
     status: proposed
@@ -52,6 +52,12 @@ items:
   - id: D-009
     title: TypeScript and plain CSS
     status: proposed
-    decision: All engine code is TypeScript, ESM only. Themes and presets are plain CSS with no preprocessor.
-    reason: One language covers CLI, schemas and browser runtime, and a theme works without a build step.
+    decision: Explore TypeScript and ESM for engine code, and CSS as a foundation for theming. Theme packaging and behavior are open.
+    reason: One language can cover CLI, schemas and browser runtime, while CSS provides familiar styling.
     reconsider_if: Parsing or rendering is too slow for live preview.
+  - id: D-010
+    title: Own presentation runtime
+    status: accepted
+    decision: Deckode will build and maintain its own presentation runtime; reveal.js and Slidev are references rather than runtime foundations.
+    reason: The project direction explicitly calls for a separate runtime while learning from existing slide tools.
+    reconsider_if: The project owner changes this direction.
