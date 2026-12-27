@@ -1,50 +1,25 @@
-# AGENTS.md: working notes for coding agents
+# Working notes for coding agents
 
-deckode turns Markdown into slides. The author (human or LLM) writes Markdown only, layouts are validated by
-schema, and a theme is swapped by changing CSS only. **Stage: design. No engine code exists yet.**
+Deckode aims to combine web-slide freedom with easier theme creation and quality checks. Themes act like slide masters: shared design, layouts and reusable elements. Markdown is a convenient entry point, not a restriction on HTML, CSS or interactive content. See [README.md](README.md) for the product direction.
 
-## Where facts live
+The project is in design: there is no slide engine yet. Do not describe planned behavior as implemented.
 
-One fact, one home. `spec/` holds state, `docs/` holds explanation. If this file disagrees with `spec/`, `spec/` wins:
-fix this file.
+## Where to look
 
-| Need | Read |
+| Need | Source |
 |---|---|
-| What to build, and its status | [spec/features.yaml](spec/features.yaml) |
-| Why it is built this way, what is still open | [spec/decisions.yaml](spec/decisions.yaml) |
-| Tech stack | [spec/stack.yaml](spec/stack.yaml) |
-| Schemas and update rules for the three files above | [spec/README.md](spec/README.md) |
-| Pipeline, languages and file types, planned folders, CI | [docs/architecture.md](docs/architecture.md) |
-| Design of one subsystem, and its open questions | [docs/design/](docs/design/README.md) |
-| Mistakes to avoid, by ID | [docs/anti-patterns.md](docs/anti-patterns.md) |
-| Competitors and positioning | [docs/competitors.md](docs/competitors.md) |
+| Feature drafts and status | [spec/features.yaml](spec/features.yaml) |
+| Decisions and open choices | [spec/decisions.yaml](spec/decisions.yaml) |
+| Technology candidates | [spec/stack.yaml](spec/stack.yaml) |
+| Spec format and update rules | [spec/README.md](spec/README.md) |
+| Design categories and architecture | [docs/design/README.md](docs/design/README.md), [docs/architecture.md](docs/architecture.md) |
+| Technology research | [docs/technology-research.md](docs/technology-research.md) |
+| Research and pitfalls | [docs/competitors.md](docs/competitors.md), [docs/anti-patterns.md](docs/anti-patterns.md) |
 
-## Commands
+- Work within the relevant design category; record cross-category interfaces without blocking on unrelated open questions.
+- `proposed` decisions and design sketches are experiments, not commitments. Discuss hard-to-reverse choices before implementing them.
+- Keep feature status in `spec/features.yaml`; update acceptance and evidence when the scope or implementation changes. Add a feature before implementing it.
+- Verify claims against implementation or primary evidence. Keep constraints and documents proportionate to what exists; do not create empty scaffolding.
+- README is Korean; other project documents are English. After changes to Markdown or `spec/`, run `npm run check:spec`.
 
-```bash
-npm install          # once
-npm run check:spec   # after any change to spec/ or a Markdown file
-```
-
-No other command exists yet. The `deckode` CLI is planned (`CLI-*`): do not document it as working.
-
-## Rules
-
-- Before a feature: find its item in `spec/features.yaml` and meet its `acceptance`. No item: add one first.
-- Status changes go in `spec/features.yaml` only, with `evidence`. No checklists or status marks in Markdown.
-- `proposed` decisions are not settled. Ask the user before building something hard to reverse on one.
-- Fix the rule, not the reproducer: find every place the rule applies, and add a check that fails without the fix.
-- A rule that can be checked by a script gets a check. Do not add rules here that nothing enforces if a check is possible.
-- Verify a claim against the code, not against another document.
-- `README.md` is Korean and for people. Every other document is English, dense, and tables over prose.
-- Keep this file under 100 lines (checked).
-
-## Commits
-
-[Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <description>`, in English.
-
-- Types: `feat` `fix` `docs` `refactor` `perf` `test` `build` `ci` `chore` `revert`. Breaking change: `!` before the colon.
-- Scope is optional: a folder or subsystem, such as `spec`, `design`, `parse`, `check`.
-- Description: imperative, starts lowercase, no final period, whole subject up to 72 characters.
-- One logical change per commit. A feature and its `spec/features.yaml` update go together.
-- Run `npm run check:spec` before committing.
+- Use Conventional Commits in English: `<type>(<scope>): <description>`, imperative lowercase subject, no final period, at most 72 characters. Group one logical change per commit and run `npm run check:spec` before committing.

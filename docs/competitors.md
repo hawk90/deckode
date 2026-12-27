@@ -18,12 +18,6 @@ line count. Looked at only briefly: Quarto, Spectacle. Not covered: commercial s
 
 ## Position
 
-The LLM writes only Markdown, layouts are checked by schema, and the theme is swapped by CSS alone.
-No tool above was found to do all three. Each part exists somewhere, so the combination is the difference.
+Deckode takes inspiration from reveal.js's web-slide flexibility, Slidev's developer-oriented authoring, and slide masters' reusable designs and layouts. It aims to reduce the effort of creating, testing and maintaining themes while supporting both structured authoring and custom web content. AI assistance is useful when it can follow a documented contract and act on useful diagnostics; a skill or a particular interface is not yet designed.
 
-| Threat | Why | Gap to use |
-|---|---|---|
-| Marp | Already has one-file CSS themes | Few layout classes in built-in themes, no measured check found |
-| open-slide | 10k stars in 8 months, same 1920x1080 canvas | Theme is copied into slide source |
-| SlideBreeze | Closest design: schema, overflow and contrast checks, one offline HTML | Slides are TSX, not Markdown |
-| Slidev | MCP server and an official agent skill | Themes can need Vue; no automatic overflow check found |
+The table is an initial research snapshot, not a benchmark or proof that another tool lacks a feature. Theme quality, performance, authoring experience and compatibility need hands-on comparisons before making stronger claims.

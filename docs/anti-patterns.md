@@ -1,7 +1,7 @@
 # Anti-patterns
 
 Cite the ID in reviews. `observed`: seen in the named project. `hypothesis`: expected here, not yet seen.
-IDs are stable.
+IDs are stable. These notes reflect earlier sketches; CSS layer restrictions in particular apply only if that proposed design is adopted.
 
 | ID | Do not | Because | Basis |
 |---|---|---|---|
